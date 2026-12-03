@@ -1,9 +1,9 @@
-<div style="display:flex; gap:24px; flex-wrap:wrap;">
-    <img src="{{ $product->imageUrl() }}" alt="{{ $product->title }}" style="width:280px; max-width:100%; border-radius:10px; object-fit:cover;">
+<div class="listing-detail">
+    <img src="{{ $product->imageUrl() }}" alt="{{ $product->title }}" class="detail-photo">
 
-    <div style="flex:1; min-width:240px;">
+    <div class="detail-info">
         <h2 style="margin-top:0;">{{ $product->title }}</h2>
-        <div class="price" style="font-size:22px;">{{ $product->formattedPrice() }}</div>
+        <div class="price-tag">{{ $product->formattedPrice() }}</div>
 
         <p><i class="fas fa-tag"></i> {{ $product->category->name }}</p>
         <p><i class="fas fa-box"></i> {{ $product->stock }} in stock</p>
@@ -13,7 +13,7 @@
             <strong>{{ $product->seller->username }}</strong>
             <div>
                 @for ($i = 1; $i <= 5; $i++)
-                    <span style="color: var(--gold);">{{ $i <= $product->seller->rating ? '★' : '☆' }}</span>
+                    <span class="rating-star">{{ $i <= $product->seller->rating ? '★' : '☆' }}</span>
                 @endfor
                 {{ number_format($product->seller->rating, 1) }} ({{ $product->seller->reviews_count }} reviews)
             </div>
@@ -46,7 +46,7 @@
 
 <hr style="margin: 24px 0;">
 
-<h3><i class="fas fa-star"></i> Seller Reviews ({{ $reviews->count() }})</h3>
+<h3><i class="fas fa-star"></i> Seller reviews ({{ $reviews->count() }})</h3>
 
 @auth
     @if ($canReview && ! $hasReviewed && ! $isOwnProduct)
@@ -85,11 +85,11 @@
         <span style="color: var(--muted); font-size: 12px;">&middot; {{ $review->created_at->format('M d, Y') }}</span>
         <div>
             @for ($i = 1; $i <= 5; $i++)
-                <span style="color: var(--gold);">{{ $i <= $review->rating ? '★' : '☆' }}</span>
+                <span class="rating-star">{{ $i <= $review->rating ? '★' : '☆' }}</span>
             @endfor
         </div>
         <p style="margin-bottom:0;">{{ $review->comment }}</p>
     </div>
 @empty
-    <p style="color: var(--muted);">No reviews yet. Be the first to review this seller!</p>
+    <p style="color: var(--muted);">No reviews yet</p>
 @endforelse

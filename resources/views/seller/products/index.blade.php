@@ -20,7 +20,7 @@
                     <div class="body">
                         <h3>{{ $product->title }}</h3>
                         <div class="meta">{{ $product->category->name }} &middot; Stock: {{ $product->stock }}</div>
-                        <div class="price">{{ $product->formattedPrice() }}</div>
+                        <div class="price-tag">{{ $product->formattedPrice() }}</div>
                         <div style="display:flex; gap:8px; margin-top:10px;">
                             <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="document.getElementById('edit-{{ $product->id }}').style.display='block'">Edit</button>
                             <form method="POST" action="{{ route('my-products.destroy', $product) }}" style="flex:1;" onsubmit="return confirm('Delete this product?');">
