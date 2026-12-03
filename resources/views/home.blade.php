@@ -1,39 +1,43 @@
 @extends('layouts.app')
 
-@section('title', 'Home')
+@section('title', 'ThriftShop UiTMCJ')
 
 @section('content')
-    <div class="card" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); color: #fff; text-align:center; padding: 50px 20px;">
-        <h1 style="color: var(--gold); margin-bottom: 10px;">Welcome to ThriftShop UiTMCJ</h1>
-        <p style="opacity:.85;">Buy and sell pre-loved items with fellow UiTM students &mdash; safely and easily.</p>
-        <a href="{{ route('products.index') }}" class="btn btn-gold" style="margin-top:16px;">Browse Products</a>
-    </div>
+    <section class="exchange-hero" aria-labelledby="exchange-title">
+        <div class="hero-copy">
+            <h1 id="exchange-title">Secondhand,<br>on campus</h1>
+            <p>Buy and sell books, clothes and everyday essentials with fellow UiTM Johor students.</p>
+            <div class="hero-actions">
+                <a href="{{ route('products.index') }}" class="btn btn-gold">Browse listings <span aria-hidden="true">→</span></a>
+                <a href="{{ route('my-products.create') }}" class="text-link">Sell an item</a>
+            </div>
+        </div>
+        <img class="hero-photo" src="{{ asset('images/campus-exchange.webp') }}" alt="A folded denim jacket beside well-used textbooks and a scientific calculator" width="1200" height="800" fetchpriority="high">
+    </section>
 
-    <h2 class="section-title">Categories</h2>
-    <div class="grid grid-4">
-        @foreach ($categories as $category)
-            <a href="{{ route('products.index', ['category' => $category->id]) }}" class="card" style="text-align:center;">
-                <i class="fas {{ $category->icon ?? 'fa-tag' }}" style="font-size: 28px; color: var(--gold);"></i>
-                <p style="margin: 10px 0 0; font-weight:600;">{{ $category->name }}</p>
-            </a>
-        @endforeach
-    </div>
-
-    @if ($featuredProducts->isNotEmpty())
-        <h2 class="section-title">Featured</h2>
-        <div class="grid grid-4">
-            @foreach ($featuredProducts as $product)
-                @include('products.card', ['product' => $product])
+    <section class="market-section" aria-labelledby="category-heading">
+        <h2 id="category-heading" class="section-title">Shop by category</h2>
+        <div class="category-directory">
+            @foreach ($categories as $category)
+                <a href="{{ route('products.index', ['category' => $category->id]) }}" class="category-link">
+                    <i class="fas {{ $category->icon ?? 'fa-tag' }}" aria-hidden="true"></i>
+                    {{ $category->name }}
+                    <span class="category-arrow fas fa-arrow-right" aria-hidden="true"></span>
+                </a>
             @endforeach
         </div>
-    @endif
+    </section>
 
-    @if ($trendingProducts->isNotEmpty())
-        <h2 class="section-title">Trending</h2>
-        <div class="grid grid-4">
-            @foreach ($trendingProducts as $product)
-                @include('products.card', ['product' => $product])
-            @endforeach
-        </div>
-    @endif
+    @foreach (['Featured' => $featuredProducts, 'Trending' => $trendingProducts] as $heading => $listings)
+        @if ($listings->isNotEmpty())
+            <section class="market-section" aria-label="{{ $heading }}">
+                <h2 class="section-title">{{ $heading }}</h2>
+                <div class="grid grid-4">
+                    @foreach ($listings as $product)
+                        @include('products.card', ['product' => $product])
+                    @endforeach
+                </div>
+            </section>
+        @endif
+    @endforeach
 @endsection

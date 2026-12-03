@@ -5,7 +5,7 @@
 @section('content')
     <div style="max-width: 900px; margin: 0 auto;">
         <div id="authContainer" style="display:flex; gap:24px; flex-wrap:wrap;">
-            <div class="card" style="flex:1; min-width:320px;">
+            <div class="card" style="flex:1; min-width:min(100%, 320px);">
                 <h2 style="margin-top:0;">Sign In</h2>
                 <form method="POST" action="{{ route('login') }}">
                     @csrf
@@ -25,7 +25,7 @@
                 </form>
             </div>
 
-            <div class="card" style="flex:1; min-width:320px;">
+            <div class="card" style="flex:1; min-width:min(100%, 320px);">
                 <h2 style="margin-top:0;">Create Account</h2>
                 <div class="alert" style="background:#fff3cd; color:#856404;">
                     <i class="fas fa-info-circle"></i> Only {{ config('thriftshop.student_email_domain') }} emails are allowed.

@@ -1,23 +1,25 @@
-<div class="product-card">
-    <img src="{{ $product->imageUrl() }}" alt="{{ $product->title }}" onclick="openProductPopup({{ $product->id }})" style="cursor:pointer;">
+<article class="product-card">
+    <button type="button" class="listing-photo" onclick="openProductPopup({{ $product->id }})" aria-label="View {{ $product->title }}">
+        <img src="{{ $product->imageUrl() }}" alt="" loading="lazy" width="400" height="320">
+        <span class="price-tag">{{ $product->formattedPrice() }}</span>
+    </button>
     <div class="body">
         <h3>{{ $product->title }}</h3>
-        <div class="meta">{{ $product->category->name ?? '' }} &middot; by {{ $product->seller->username ?? 'Unknown' }}</div>
-        <div class="price">{{ $product->formattedPrice() }}</div>
-        <div style="display:flex; gap:8px; margin-top:10px;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="openProductPopup({{ $product->id }})" style="flex:1;">View</button>
+        <p class="meta">{{ $product->category->name ?? '' }} &middot; {{ $product->seller->username ?? 'Unknown' }}</p>
+        <div class="listing-actions">
+            <button type="button" class="text-link" onclick="openProductPopup({{ $product->id }})">View listing</button>
             @auth
-                <form method="POST" action="{{ route('cart.store') }}" style="flex:1;">
+                <form method="POST" action="{{ route('cart.store') }}">
                     @csrf
                     <input type="hidden" name="product_id" value="{{ $product->id }}">
-                    <button type="submit" class="btn btn-gold btn-sm btn-block"><i class="fas fa-cart-plus"></i></button>
+                    <button type="submit" class="btn btn-outline btn-sm" aria-label="Add {{ $product->title }} to cart"><i class="fas fa-cart-plus" aria-hidden="true"></i></button>
                 </form>
                 <form method="POST" action="{{ route('wishlist.store') }}">
                     @csrf
                     <input type="hidden" name="product_id" value="{{ $product->id }}">
-                    <button type="submit" class="btn btn-outline btn-sm" title="Add to wishlist"><i class="fas fa-heart"></i></button>
+                    <button type="submit" class="btn btn-outline btn-sm" aria-label="Save {{ $product->title }} to wishlist"><i class="far fa-heart" aria-hidden="true"></i></button>
                 </form>
             @endauth
         </div>
     </div>
-</div>
+</article>

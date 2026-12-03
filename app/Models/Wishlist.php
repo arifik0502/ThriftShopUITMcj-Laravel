@@ -11,6 +11,8 @@ class Wishlist extends Model
 {
     public $timestamps = false;
 
+    protected $table = 'wishlist';
+
     protected $fillable = ['user_id', 'product_id'];
 
     protected function casts(): array

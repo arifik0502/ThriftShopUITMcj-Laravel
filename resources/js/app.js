@@ -1,24 +1,37 @@
 import './bootstrap';
 
-// ---- Product detail popup (replaces the fetch('get-product-details.php')
-// call in the original item.php) ----
+const menuToggle = document.querySelector('.menu-toggle');
+menuToggle?.addEventListener('click', () => {
+    const open = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', String(!open));
+});
+
+const modal = document.getElementById('productModal');
+let currentRequest;
+modal?.addEventListener('close', () => currentRequest?.abort());
+
 window.openProductPopup = async function (productId) {
-    const modal = document.getElementById('productModal');
     const body = document.getElementById('productModalBody');
     if (!modal || !body) return;
 
-    body.innerHTML = '<p>Loading...</p>';
-    modal.classList.add('open');
+    currentRequest?.abort();
+    currentRequest = new AbortController();
+    body.textContent = 'Loading listing…';
+    modal.showModal();
 
-    const res = await fetch(`/products/${productId}`, {
-        headers: { 'X-Requested-With': 'XMLHttpRequest' },
-    });
-    body.innerHTML = await res.text();
+    try {
+        const response = await fetch(`/products/${productId}`, {
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            signal: currentRequest.signal,
+        });
+        if (!response.ok) throw new Error('Listing unavailable');
+        body.innerHTML = await response.text();
+    } catch (error) {
+        if (error.name !== 'AbortError') body.textContent = 'Could not load this listing. Please try again.';
+    }
 };
 
-window.closeProductPopup = function () {
-    document.getElementById('productModal')?.classList.remove('open');
-};
+window.closeProductPopup = () => modal?.close();
 
 // ---- Chat polling (replaces the setInterval fetch to
 // get-new-messages.php / get-conversations.php in the original chat.php) ----

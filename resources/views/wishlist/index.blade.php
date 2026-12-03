@@ -17,7 +17,7 @@
                     <div class="body">
                         <h3>{{ $item->product->title }}</h3>
                         <div class="meta">{{ $item->product->category->name ?? '' }}</div>
-                        <div class="price">{{ $item->product->formattedPrice() }}</div>
+                        <div class="price-tag">{{ $item->product->formattedPrice() }}</div>
                         <div style="display:flex; gap:8px; margin-top:10px;">
                             <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="openProductPopup({{ $item->product->id }})">View</button>
                             <form method="POST" action="{{ route('wishlist.destroy', $item) }}" style="flex:1;">

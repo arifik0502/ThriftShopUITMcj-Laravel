@@ -16,7 +16,7 @@
                         <option value="grab">Grab</option>
                     </select>
                 </div>
-                <div style="display:flex; gap:16px;">
+                <div class="ticket-fields">
                     <div class="form-group" style="flex:1;">
                         <label>From</label>
                         <input type="text" name="from" class="form-control" required>
@@ -26,7 +26,7 @@
                         <input type="text" name="to" class="form-control" required>
                     </div>
                 </div>
-                <div style="display:flex; gap:16px;">
+                <div class="ticket-fields">
                     <div class="form-group" style="flex:1;">
                         <label>Onward Date</label>
                         <input type="date" name="date" class="form-control" required min="{{ date('Y-m-d') }}">
