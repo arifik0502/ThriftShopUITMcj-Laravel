@@ -30,6 +30,10 @@ class ProductController extends Controller
         $categoryId = $request->integer('category');
         $search = trim((string) $request->string('search'));
 
+        $sort = $request->input('sort');
+        $priceSorts = ['price-low' => 'asc', 'price-high' => 'desc'];
+        $sort = is_string($sort) && isset($priceSorts[$sort]) ? $sort : 'newest';
+
         $products = Product::with(['category', 'seller'])
             ->when($categoryId, fn ($query) => $query->where('category_id', $categoryId))
             ->when($search !== '', function ($query) use ($search) {
@@ -38,7 +42,9 @@ class ProductController extends Controller
                         ->orWhere('description', 'like', "%{$search}%");
                 });
             })
+            ->when($sort !== 'newest', fn ($query) => $query->orderBy('price', $priceSorts[$sort]))
             ->latest()
+            ->orderByDesc('id')
             ->paginate(20)
             ->withQueryString();
 
@@ -47,6 +53,7 @@ class ProductController extends Controller
             'categories' => Category::orderBy('name')->get(),
             'categoryId' => $categoryId,
             'search' => $search,
+            'sort' => $sort,
         ]);
     }
 
