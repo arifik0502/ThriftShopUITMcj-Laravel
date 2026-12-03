@@ -8,18 +8,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     @php
         $cartCount = auth()->check() ? \App\Models\CartItem::where('user_id', auth()->id())->sum('quantity') : 0;
         $unreadMessages = auth()->check() ? \App\Models\Message::where('receiver_id', auth()->id())->where('is_read', false)->count() : 0;
     @endphp
 
     <header class="navbar">
-        <a href="{{ route('home') }}" class="logo">ThriftShop UiTMCJ</a>
+        <a href="{{ route('home') }}" class="logo">ThriftShop<small>UiTM Cawangan Johor</small></a>
 
-        <nav>
+        <nav aria-label="Main navigation">
             <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
             <a href="{{ route('products.index') }}" class="{{ request()->routeIs('products.*') ? 'active' : '' }}">Browse</a>
-            <a href="{{ route('tickets.index') }}" class="{{ request()->routeIs('tickets.*') ? 'active' : '' }}">Tickets</a>
+            <a href="{{ route('tickets.index') }}" class="{{ request()->routeIs('tickets.*') ? 'active' : '' }}">Support</a>
             @auth
                 <a href="{{ route('my-products.index') }}">Sell</a>
                 <a href="{{ route('cart.index') }}">Cart @if($cartCount) <span class="badge">{{ $cartCount }}</span> @endif</a>
@@ -30,22 +31,22 @@
         <div class="user-menu">
             @auth
                 @if(auth()->user()->is_admin)
-                    <a href="{{ route('admin.dashboard') }}" class="btn btn-sm btn-outline" style="color:#fff;">Admin</a>
+                    <a href="{{ route('admin.dashboard') }}" class="btn btn-sm btn-outline">Admin</a>
                 @endif
-                <a href="{{ route('profile.edit') }}" class="avatar-circle" title="{{ auth()->user()->username }}">
+                <a href="{{ route('profile.edit') }}" class="avatar-circle" title="{{ auth()->user()->username }}" aria-label="Your profile">
                     {{ strtoupper(substr(auth()->user()->username, 0, 1)) }}
                 </a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="btn btn-sm btn-outline" style="color:#fff;">Logout</button>
+                    <button type="submit" class="btn btn-sm btn-outline">Logout</button>
                 </form>
             @else
-                <a href="{{ route('login') }}" class="btn btn-sm btn-gold">Login / Sign Up</a>
+                <a href="{{ route('login') }}" class="btn btn-sm btn-gold">Sign in / Register</a>
             @endauth
         </div>
     </header>
 
-    <main class="container" style="padding-top: 24px; padding-bottom: 60px;">
+    <main id="main-content" class="container site-main">
         @if (session('status'))
             <div class="alert alert-success">{{ session('status') }}</div>
         @endif
@@ -64,12 +65,12 @@
     </main>
 
     <footer class="footer">
-        &copy; {{ date('Y') }} ThriftShop UiTM Cawangan Johor. Built for students, by students.
+        &copy; {{ date('Y') }} ThriftShop UiTM Cawangan Johor. <a href="{{ route('tickets.index') }}">Support</a>
     </footer>
 
     <div id="productModal" class="product-modal-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); align-items:center; justify-content:center; z-index:1000;">
-        <div style="background:#fff; border-radius:12px; max-width:800px; width:92%; max-height:85vh; overflow-y:auto; position:relative;">
-            <button onclick="closeProductPopup()" style="position:absolute; top:12px; right:16px; border:none; background:none; font-size:22px; cursor:pointer;">&times;</button>
+        <div class="product-modal-panel" role="dialog" aria-label="Product details" aria-modal="true">
+            <button type="button" class="product-modal-close" aria-label="Close product details" onclick="closeProductPopup()">&times;</button>
             <div id="productModalBody" style="padding:24px;"></div>
         </div>
     </div>

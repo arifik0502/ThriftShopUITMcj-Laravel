@@ -7,12 +7,12 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        .admin-shell { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+        .admin-shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
         .admin-sidebar { background: var(--dark); color: #fff; padding: 24px 16px; }
         .admin-sidebar a { display: block; padding: 10px 12px; border-radius: 8px; margin-bottom: 4px; opacity: .85; }
         .admin-sidebar a:hover, .admin-sidebar a.active { background: var(--dark-2); opacity: 1; color: var(--gold); }
         .admin-main { padding: 30px; }
-        .stat-card { background: #fff; border-radius: 10px; box-shadow: var(--shadow); padding: 20px; }
+        .stat-card { background: #fff; border-radius: 4px; border: 1px solid var(--line); padding: 20px; }
         .stat-card .value { font-size: 28px; font-weight: 700; }
         .stat-card .label { color: var(--muted); font-size: 13px; }
     </style>
