@@ -7,12 +7,11 @@
     @vite(['resources/css/app.css'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-<body style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); min-height:100vh; display:flex; align-items:center; justify-content:center;">
+<body style="background: var(--gray-bg); min-height:100vh; display:flex; align-items:center; justify-content:center;">
     <div class="card" style="max-width: 420px; width: 92%;">
-        <div style="text-align:center; margin-bottom:20px;">
-            <i class="fas fa-shield-alt" style="font-size:40px; color: var(--gold);"></i>
+        <div style="margin-bottom:20px;">
             <h1 style="margin: 10px 0 0;">Admin Portal</h1>
-            <p style="color: var(--muted);">Secure administrator access</p>
+            <p style="color: var(--muted);">Sign in with your administrator account</p>
         </div>
 
         {{-- NOTE: the original admin-login.php rendered a "Default Credentials"

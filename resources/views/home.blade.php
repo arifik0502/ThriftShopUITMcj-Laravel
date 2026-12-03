@@ -1,39 +1,66 @@
 @extends('layouts.app')
 
-@section('title', 'Home')
+@section('title', 'ThriftShop UiTMCJ')
 
 @section('content')
-    <div class="card" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); color: #fff; text-align:center; padding: 50px 20px;">
-        <h1 style="color: var(--gold); margin-bottom: 10px;">Welcome to ThriftShop UiTMCJ</h1>
-        <p style="opacity:.85;">Buy and sell pre-loved items with fellow UiTM students &mdash; safely and easily.</p>
-        <a href="{{ route('products.index') }}" class="btn btn-gold" style="margin-top:16px;">Browse Products</a>
-    </div>
+    <section class="market-intro" aria-labelledby="market-title">
+        <div>
+            <p class="market-kicker">UiTM Cawangan Johor · Student marketplace</p>
+            <h1 id="market-title">Good finds, closer to home.</h1>
+            <p class="intro-copy">Buy second-hand essentials or sell items you no longer need to fellow UiTM students.</p>
+        </div>
+        <div class="market-search">
+            <form method="GET" action="{{ route('products.index') }}">
+                <label for="home-search">Find something on campus</label>
+                <div class="market-search-row">
+                    <input id="home-search" type="search" name="search" class="form-control" placeholder="Books, clothes, electronics...">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </div>
+            </form>
+            <a class="market-sell-link" href="{{ auth()->check() ? route('my-products.create') : route('login') }}">Have something to sell? List an item &rarr;</a>
+        </div>
+    </section>
 
-    <h2 class="section-title">Categories</h2>
-    <div class="grid grid-4">
-        @foreach ($categories as $category)
-            <a href="{{ route('products.index', ['category' => $category->id]) }}" class="card" style="text-align:center;">
-                <i class="fas {{ $category->icon ?? 'fa-tag' }}" style="font-size: 28px; color: var(--gold);"></i>
-                <p style="margin: 10px 0 0; font-weight:600;">{{ $category->name }}</p>
-            </a>
-        @endforeach
-    </div>
+    <section class="category-section" aria-labelledby="category-title">
+        <h2 id="category-title">Shop by category</h2>
+        <ul class="category-links">
+            <li><a href="{{ route('products.index') }}">All items</a></li>
+            @foreach ($categories as $category)
+                <li><a href="{{ route('products.index', ['category' => $category->id]) }}">{{ $category->name }}</a></li>
+            @endforeach
+        </ul>
+    </section>
 
     @if ($featuredProducts->isNotEmpty())
-        <h2 class="section-title">Featured</h2>
-        <div class="grid grid-4">
-            @foreach ($featuredProducts as $product)
-                @include('products.card', ['product' => $product])
-            @endforeach
-        </div>
+        <section class="market-section" aria-labelledby="featured-title">
+            <div class="market-section-heading">
+                <h2 id="featured-title">Featured finds</h2>
+                <a href="{{ route('products.index') }}">Browse all items</a>
+            </div>
+            <div class="grid grid-4">
+                @foreach ($featuredProducts as $product)
+                    @include('products.card', ['product' => $product])
+                @endforeach
+            </div>
+        </section>
     @endif
 
     @if ($trendingProducts->isNotEmpty())
-        <h2 class="section-title">Trending</h2>
-        <div class="grid grid-4">
-            @foreach ($trendingProducts as $product)
-                @include('products.card', ['product' => $product])
-            @endforeach
-        </div>
+        <section class="market-section" aria-labelledby="trending-title">
+            <div class="market-section-heading"><h2 id="trending-title">Trending items</h2></div>
+            <div class="grid grid-4">
+                @foreach ($trendingProducts as $product)
+                    @include('products.card', ['product' => $product])
+                @endforeach
+            </div>
+        </section>
+    @endif
+
+    @if ($featuredProducts->isEmpty() && $trendingProducts->isEmpty())
+        <section class="market-section empty-state">
+            <h2>Explore the marketplace</h2>
+            <p>There are no featured or trending items at the moment. Browse all listings to see what's available.</p>
+            <a href="{{ route('products.index') }}" class="btn btn-primary">Browse items</a>
+        </section>
     @endif
 @endsection
