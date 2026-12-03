@@ -15,7 +15,7 @@
 
     <header class="site-header">
         <div class="navbar container">
-            <a href="{{ route('home') }}" class="logo"><i class="fas fa-tag" aria-hidden="true"></i> ThriftShop <span>UiTMCJ</span></a>
+            <a href="{{ route('home') }}" class="logo" aria-label="ThriftShop UiTMCJ home"><i class="fas fa-tag" aria-hidden="true"></i> ThriftShop <span>UiTMCJ</span></a>
 
             <button type="button" class="menu-toggle btn btn-outline btn-sm" aria-expanded="false" aria-controls="shop-nav">Menu</button>
             <nav id="shop-nav" aria-label="Marketplace">
@@ -48,7 +48,7 @@
         </div>
     </header>
 
-    <main class="container page-content">
+    <main class="container page-content @yield('main-class')">
         @if (session('status'))
             <div class="alert alert-success">{{ session('status') }}</div>
         @endif

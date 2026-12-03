@@ -19,6 +19,14 @@
                 @endforeach
             </select>
         </div>
+        <div class="form-group">
+            <label for="listing-sort">Sort by</label>
+            <select id="listing-sort" name="sort" class="form-control">
+                <option value="newest">Newest first</option>
+                <option value="price-low" @selected($sort === 'price-low')>Lowest price</option>
+                <option value="price-high" @selected($sort === 'price-high')>Highest price</option>
+            </select>
+        </div>
         <button type="submit" class="btn btn-primary">Search</button>
     </form>
 
@@ -33,8 +41,14 @@
             @endif
         </div>
     @else
-        <p class="result-count">{{ number_format($products->total()) }} {{ Str::plural('listing', $products->total()) }}</p>
-        <div class="grid grid-4">
+        <div class="results-toolbar">
+            <p class="result-count">{{ number_format($products->total()) }} {{ Str::plural('listing', $products->total()) }}</p>
+            <div class="view-switch" role="group" aria-label="Catalog layout" hidden>
+                <button type="button" data-layout="grid" aria-pressed="true"><i class="fas fa-border-all" aria-hidden="true"></i> Grid</button>
+                <button type="button" data-layout="list" aria-pressed="false"><i class="fas fa-list" aria-hidden="true"></i> List</button>
+            </div>
+        </div>
+        <div class="grid grid-4" id="catalog-results">
             @foreach ($products as $product)
                 @include('products.card', ['product' => $product])
             @endforeach
